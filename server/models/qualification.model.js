@@ -1,16 +1,25 @@
+
 import mongoose from "mongoose";
+
 const qualificationSchema = new mongoose.Schema({
   title: {
     type: String,
     required: true
   },
-  firstname: {
+  college: {
     type: String,
-    required: true
+    required: true,
+    trim: true
   },
-  lastname: {
+  period: {
     type: String,
-    required: true
+    required: true,
+    trim: true
+  },
+  country: {
+    type: String,
+    required: true,
+    trim: true
   },
   email: {
     type: String,
@@ -21,6 +30,11 @@ const qualificationSchema = new mongoose.Schema({
   },
   description: {
     type: String
+  },
+  gpa: {
+    type: String,
+    default: ""
   }
 });
+
 export default mongoose.model("Qualification", qualificationSchema);

@@ -8,6 +8,12 @@ import Projects from './pages/Projects';
 import Education from './pages/Education';
 import Services from './pages/Services';
 import Contact from './pages/Contact';
+import Signin from './pages/Signin';
+import Signup from './pages/Signup';
+import AdminDashboard from './pages/AdminDashboard';
+import AdminProjects from './pages/AdminProjects';
+import AdminEducation from './pages/AdminEducation';
+import AdminContacts from './pages/AdminContacts';
 // Resets page scroll position whenever the user navigates to a new route.
 function RouteReset() {
   const location = useLocation();
@@ -47,8 +53,13 @@ export default function App() {
           <Route path="/education" element={<Education />} />
           <Route path="/services" element={<Services />} />
           <Route path="/contact" element={<Contact />} />
-
+          <Route path="/signin" element={<Signin />} />
+          <Route path="/signup" element={<Signup />} />
+          <Route path="/admin" element={<AdminDashboard />} />
           <Route path="*" element={<NotFound />} />
+          <Route path="/admin/projects" element={<AdminProjects />} />
+          <Route path="/admin/education" element={<AdminEducation />} />
+          <Route path="/admin/contacts" element={<AdminContacts />} />
         </Routes>
       </main>
 
