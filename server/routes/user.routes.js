@@ -1,4 +1,6 @@
+
 import express from "express";
+
 import {
   create,
   list,
@@ -7,13 +9,23 @@ import {
   remove,
   deleteAll
 } from "../controllers/user.controller.js";
+
+import {
+  authenticate,
+  requireAdmin
+} from "../middleware/auth.js";
+
 const router = express.Router();
-router.route("/")
-  .get(list)
-  .post(create)
-  .delete(deleteAll);
-router.route("/:userId")
-  .get(read)
-  .put(update)
-  .delete(remove);
+
+// Public registration only
+router.post("/", create);
+
+// Only authenticated administrators can manage users
+router.get("/", authenticate, requireAdmin, list);
+router.delete("/", authenticate, requireAdmin, deleteAll);
+
+router.get("/:userId", authenticate, requireAdmin, read);
+router.put("/:userId", authenticate, requireAdmin, update);
+router.delete("/:userId", authenticate, requireAdmin, remove);
+
 export default router;

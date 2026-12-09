@@ -8,7 +8,8 @@
     "client": "npm run dev --prefix client",
     "dev": "concurrently \"npm run server\" \"npm run client\"",
     "build": "npm run build --prefix client",
-    "seed:admin": "node server/seedAdmin.js"
+    "seed:admin": "node server/seedAdmin.js",
+    "start": "node server.js"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",

@@ -6,7 +6,11 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "vitest",
+    "test:run": "vitest run",
+    "cypress:open": "cypress open",
+    "cypress:run": "cypress run"
   },
   "dependencies": {
     "@vitejs/plugin-react": "latest",
@@ -16,7 +20,16 @@
     "vite": "latest"
   },
   "devDependencies": {
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.14",
     "concurrently": "latest",
-    "nodemon": "latest"
+    "cypress": "^16.5.1",
+    "jsdom": "^31.0.1",
+    "nodemon": "latest",
+    "vitest": "^5.1.2"
+  },
+  "allowScripts": {
+    "cypress@16.5.1": true
   }
 }
