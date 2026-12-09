@@ -1,73 +1,145 @@
-# Jazeel Macareena Portfolio — Assignment 2
 
-React + Vite frontend with an Express/Mongoose backend and JWT authentication.
+# Jazeel Macareena Portfolio — Assignment 3
 
-## Prerequisites
-- Node.js (LTS)
-- MongoDB local installation or MongoDB Atlas account
+## Full-Stack Portfolio Application
 
-## Setup
-1. Copy `.env.example` to `.env`.
-2. Set `MONGO_URI` to your MongoDB connection string and replace `JWT_SECRET` with a long random secret.
-3. Install dependencies from the project root and client folder:
+A full-stack personal portfolio application developed for COMP229 – Web Application Development, Assignment 3.
 
-```bash
-npm install
-npm install --prefix client
-```
+The application integrates a React frontend with a Node.js, Express.js, and MongoDB backend. It includes user authentication, role-based access control, protected admin functionality, contact management, education management, and project management.
 
-## Run
-From the project root:
+## Technologies Used
 
-```bash
-npm run dev
-```
+### Frontend
+- React.js
+- Vite
+- JavaScript
+- React Router
+- React Hooks and State Management
 
-- React/Vite: http://localhost:5173
-- Express API: http://localhost:3000
+### Backend
+- Node.js
+- Express.js
+- MongoDB
+- Mongoose
+- JSON Web Token (JWT)
+- bcryptjs
 
-The Vite development proxy forwards `/api/*` requests to Express on port 3000.
+## Main Features
 
-## Build frontend
-```bash
-npm run build
-```
+### Public Portfolio
+- Responsive portfolio homepage
+- Projects and portfolio showcase
+- Education and qualification records
+- Contact form with backend integration
 
-## API routes
-| Resource | Base endpoint |
+### User Authentication
+- User registration (Signup)
+- User login (Signin)
+- JWT-based authentication
+- User and Admin roles
+- Protected routes
+- Role-based access control
+
+### Admin Dashboard
+Administrators can manage:
+
+- Projects: Create, Read, Update, and Delete
+- Education: Create, Read, Update, and Delete
+- Contacts: View, Read, Update, and Delete submissions
+
+Regular users can access public portfolio information but cannot access administrator functionality.
+
+## Backend and Database Integration
+
+The application uses Express.js REST APIs to connect the React frontend with MongoDB.
+
+Portfolio information and contact form submissions are stored in the database.
+
+## API Endpoints
+
+| Resource | Endpoint |
 |---|---|
 | Contacts | `/api/contacts` |
 | Projects | `/api/projects` |
 | Qualifications | `/api/qualifications` |
 | Users | `/api/users` |
 | Authentication | `/api/auth` |
-| Protected test endpoint | `/api/protected` |
+| Protected Route | `/api/protected` |
 
-For Contacts, Projects, Qualifications, and Users:
-- `GET /api/<resource>` — list all
-- `POST /api/<resource>` — create
-- `GET /api/<resource>/:id` — retrieve one
-- `PUT /api/<resource>/:id` — update
-- `DELETE /api/<resource>/:id` — delete one
-- `DELETE /api/<resource>` — delete all
+### Authentication Routes
 
-Authentication:
-- `POST /api/auth/signin` — sign in and receive a JWT
-- `POST /api/auth/signout` — requires `Authorization: Bearer <token>`
-- `GET /api/protected` — requires `Authorization: Bearer <token>`
+- `POST /api/auth/signin` – User login
+- `GET /api/auth/signout` – User logout
 
-## Contact form payload
-```json
-{
-  "firstname": "Jazeel",
-  "lastname": "Macareena",
-  "email": "jazeel@example.com",
-  "phone": "+1 000 000 0000",
-  "message": "Hello!"
-}
+Protected API requests use JWT authentication.
+
+## Installation and Setup
+
+### Prerequisites
+
+- Node.js
+- npm
+- MongoDB Atlas account or local MongoDB installation
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/JazeelMacareena/MyPortfolio.git
+cd MyPortfolio
 ```
 
-The contact form sends data to `/api/contacts` and reports API errors instead of silently claiming that a localStorage save succeeded.
+### 2. Install Dependencies
 
-## Submission notes
-Do not include `.env`, `node_modules`, `.git`, or build output in the submitted source ZIP. Add MongoDB/API testing screenshots to your assignment document as required by your instructor.
+```bash
+npm install
+npm install --prefix client
+```
+
+### 3. Configure Environment Variables
+
+Create a `.env` file in the project root.
+
+Configure the following variables:
+
+```env
+MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=your_secure_jwt_secret
+ADMIN_NAME=your_admin_name
+ADMIN_EMAIL=your_admin_email
+ADMIN_PASSWORD=your_secure_admin_password
+```
+
+Use your own private credentials. Do not upload `.env` to GitHub.
+
+### 4. Create the Admin Account
+
+```bash
+npm run seed:admin
+```
+
+This creates or updates the administrator account in MongoDB.
+
+### 5. Start the Application
+
+```bash
+npm run dev
+```
+
+### Application URLs
+
+- Frontend: http://localhost:5173
+- Backend API: http://localhost:3000
+
+## GitHub Repository
+
+https://github.com/JazeelMacareena/MyPortfolio
+
+## Assignment Information
+
+**Course:** COMP229 – Web Application Development
+
+**Assignment:** Assignment 3
+
+**Project:** Full-Stack Portfolio Application
+
+**Student:** Jazeel Macareena Peter Jerald Valan Arasu
