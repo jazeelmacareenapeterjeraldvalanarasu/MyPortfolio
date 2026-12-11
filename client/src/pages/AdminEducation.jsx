@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useAuth } from "../AuthContext";
 
-const API = "http://localhost:3000/api/qualifications";
+const API = "/api/qualifications";
 
 const emptyForm = {
   title: "",

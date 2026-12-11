@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
-const API = "http://localhost:3000/api/users";
+const API = "/api/users";
 
 const fieldStyle = {
   display: "flex",

@@ -45,7 +45,7 @@ export default function Signin() {
 
     try {
       const response = await fetch(
-        "http://localhost:3000/api/auth/signin",
+        "/api/auth/signin",
         {
           method: "POST",
           headers: {

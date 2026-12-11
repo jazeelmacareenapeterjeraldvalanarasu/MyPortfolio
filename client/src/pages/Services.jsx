@@ -14,7 +14,6 @@ const services=[
 
 export default function Services(){return <section className="container page-section services-page">
  <SectionTitle eyebrow="SERVICES" title={<>What I build,<br /><em>and how I help.</em></>} text="Web development is the centre of my work. My systems, data and project experience gives every build more context."/>
-// Generates a reusable service card for each service in the services list.
  <div className="services-grid">{services.map(([title,text,stack],i)=><ScrollReveal className={`service-tile ${i===0?'service-primary':''}`} key={title} delay={i*50}>
    <div className="service-top"><span className="service-symbol">{['⌁','⌘','◈','◎','↗','▦'][i]}</span></div>
    <div className="service-content"><span className="eyebrow">{i===0?'PRIMARY SERVICE':'CAPABILITY'}</span><h2>{title}</h2><p>{text}</p></div>

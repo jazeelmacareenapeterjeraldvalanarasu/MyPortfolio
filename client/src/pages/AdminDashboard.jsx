@@ -26,7 +26,7 @@ export default function AdminDashboard() {
 
   const handleLogout = async () => {
     try {
-      await fetch("http://localhost:3000/api/auth/signout", {
+      await fetch("/api/auth/signout", {
         headers: {
           Authorization: `Bearer ${token}`
         }

@@ -19,7 +19,7 @@ export default function Projects() {
     const fetchProjects = async () => {
       try {
         const response = await fetch(
-          'http://localhost:3000/api/projects'
+          '/api/projects'
         );
 
         if (!response.ok) {
