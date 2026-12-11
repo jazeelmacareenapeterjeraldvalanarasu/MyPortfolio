@@ -24,7 +24,8 @@ export default function Home() {
         <ScrollReveal className="hero-content">
           <div className="hero-kicker"><span className="live-dot" /> WEB DEVELOPER · TORONTO</div>
           <h1>I design and build <span>web experiences</span> that feel <em>intentional.</em></h1>
-          <p className="hero-lead">I’m Jazeel Macareena P — a web developer who enjoys turning ideas into responsive interfaces, connected applications and useful digital products.</p>
+          <p className="hero-lead">I’m Jazeel Macareena P — a software engineering technology student and web developer building responsive applications, intelligent data solutions and user-focused digital experiences.</p>
+
           <div className="hero-actions"><Link className="btn btn-light" to="/projects">Explore my work <span>↗</span></Link><Link className="hero-text-link" to="/about">More about me <span>→</span></Link></div>
           <div className="hero-role-row">
             {roles.map(([title, detail]) => <div className="hero-role" key={title}><span>{title}</span><small>{detail}</small></div>)}
